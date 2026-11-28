@@ -1,0 +1,79 @@
+Using free and cheap models with Claude Code
+
+This demonstrates an easier way to use Claude Code with free and cheap models:
+
+
+But here are instructions for the more detailed ways that we do it on the course:
+
+(a) How to configure Claude Code for Kimi K2.5 via OpenRouter on a Mac. A pro-tip to keep in mind: if you get rate limits using free models on OpenRouter, you can pick the model "openrouter/free" as described here to be automatically routed to a working free model.
+
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="moonshotai/kimi-k2.5"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="moonshotai/kimi-k2.5"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="moonshotai/kimi-k2.5"
+export ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+export ANTHROPIC_AUTH_TOKEN="PUT YOUR OPENROUTER KEY HERE"
+export ANTHROPIC_API_KEY=""
+claude --model moonshotai/kimi-k2.5
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="moonshotai/kimi-k2.5"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="moonshotai/kimi-k2.5"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="moonshotai/kimi-k2.5"
+export ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+export ANTHROPIC_AUTH_TOKEN="PUT YOUR OPENROUTER KEY HERE"
+export ANTHROPIC_API_KEY=""
+claude --model moonshotai/kimi-k2.5
+(b) How to configure Claude Code for GPT-OSS 20B via Ollama on a Mac:
+
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="gpt-oss"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="gpt-oss"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="gpt-oss"
+export ANTHROPIC_BASE_URL="http://localhost:11434"
+export ANTHROPIC_AUTH_TOKEN="ollama"
+export ANTHROPIC_API_KEY=""
+ollama pull gpt-oss
+claude --model gpt-oss
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="gpt-oss"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="gpt-oss"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="gpt-oss"
+export ANTHROPIC_BASE_URL="http://localhost:11434"
+export ANTHROPIC_AUTH_TOKEN="ollama"
+export ANTHROPIC_API_KEY=""
+ollama pull gpt-oss
+claude --model gpt-oss
+(c) How to configure Claude Code for Kimi K2.5 via OpenRouter on a Windows PC:
+
+$env:ANTHROPIC_DEFAULT_HAIKU_MODEL="moonshotai/kimi-k2.5"
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL="moonshotai/kimi-k2.5"
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL="moonshotai/kimi-k2.5"
+$env:ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+$env:ANTHROPIC_AUTH_TOKEN="PUT YOUR OPENROUTER KEY HERE"
+$env:ANTHROPIC_API_KEY=""
+claude --model moonshotai/kimi-k2.5
+$env:ANTHROPIC_DEFAULT_HAIKU_MODEL="moonshotai/kimi-k2.5"
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL="moonshotai/kimi-k2.5"
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL="moonshotai/kimi-k2.5"
+$env:ANTHROPIC_BASE_URL="https://openrouter.ai/api"
+$env:ANTHROPIC_AUTH_TOKEN="PUT YOUR OPENROUTER KEY HERE"
+$env:ANTHROPIC_API_KEY=""
+claude --model moonshotai/kimi-k2.5
+(d) How to configure Claude Code for GPT-OSS 20B via Ollama on a Windows PC:
+
+$env:ANTHROPIC_DEFAULT_HAIKU_MODEL="gpt-oss"
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL="gpt-oss"
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL="gpt-oss"
+$env:ANTHROPIC_BASE_URL="http://localhost:11434"
+$env:ANTHROPIC_AUTH_TOKEN="ollama"
+$env:ANTHROPIC_API_KEY=""
+ollama pull gpt-oss
+claude --model gpt-oss
+$env:ANTHROPIC_DEFAULT_HAIKU_MODEL="gpt-oss"
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL="gpt-oss"
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL="gpt-oss"
+$env:ANTHROPIC_BASE_URL="http://localhost:11434"
+$env:ANTHROPIC_AUTH_TOKEN="ollama"
+$env:ANTHROPIC_API_KEY=""
+ollama pull gpt-oss
+claude --model gpt-oss
+A link to OpenCode: https://opencode.ai/
+A link to Amp: https://ampcode.com/
+(unfortunately as of March 2026 Amp have paused their free daily allowance.. hopefully they will bring this back).
+Instead of Amp Code, consider using Pi, a very popular and lightweight coding agent. Here I demonstrate it with GLM-5.2 and DeepSeek V4 Pro.
