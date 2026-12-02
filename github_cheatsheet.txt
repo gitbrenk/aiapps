@@ -1,0 +1,147 @@
+GIT & GITHUB REPOSITORY CHEAT SHEET
+===================================
+git = version control on your computer.  GitHub = hosting for git repos online.
+gh  = GitHub's command-line tool (install: winget install GitHub.cli)
+
+
+ONE-TIME SETUP
+--------------
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+git config --global core.autocrlf true        Windows: handle line endings
+git config --global core.editor "code --wait" Use VS Code for commit messages
+git config --list                             Show all settings
+gh auth login                                 Log in to GitHub (browser flow)
+gh auth status                                Check who you're logged in as
+
+
+START A REPO
+------------
+git init                                Turn the current folder into a repo
+git clone https://github.com/user/repo.git          Download a repo
+git clone https://github.com/user/repo.git myfolder Clone into a named folder
+gh repo clone user/repo                 Same, using gh
+gh repo create myrepo --private --source=. --push
+                                        Create a GitHub repo from the current
+                                        folder and push it (use --public to share)
+
+
+DAILY WORKFLOW
+--------------
+git status                         What changed? What's staged?
+git add file.py                    Stage one file
+git add .                          Stage everything in this folder (check
+                                   git status first!)
+git commit -m "Describe the change"   Save a snapshot
+git push                           Upload commits to GitHub
+git pull                           Download + merge others' commits
+
+Typical loop:   git pull  ->  edit  ->  git add  ->  git commit  ->  git push
+
+
+SEE WHAT CHANGED
+----------------
+git diff                           Unstaged changes
+git diff --staged                  Staged changes (what will be committed)
+git log --oneline                  Compact commit history
+git log --oneline --graph --all    History with branches drawn
+git log -p file.py                 Full history of one file, with changes
+git show abc1234                   Details of one commit
+git blame file.py                  Who last changed each line
+
+
+BRANCHES
+--------
+git branch                         List local branches (* = current)
+git branch -a                      Include remote branches
+git switch -c feature-x            Create a branch and switch to it
+git switch main                    Switch to an existing branch
+git merge feature-x                Merge feature-x into the current branch
+git branch -d feature-x            Delete a merged branch
+git branch -D feature-x            Force-delete an unmerged branch
+git push -u origin feature-x       Push a new branch (first time; then just git push)
+git push origin --delete feature-x Delete a branch on GitHub
+
+
+REMOTES  (links to GitHub)
+--------------------------
+git remote -v                      Show remotes
+git remote add origin https://github.com/user/repo.git   Link a local repo
+git remote set-url origin <new-url>                      Change the link
+git fetch                          Download remote changes without merging
+git pull --rebase                  Pull, replaying your commits on top
+                                   (cleaner history than a merge commit)
+
+
+UNDO  (from safest to most destructive)
+---------------------------------------
+git restore file.py                Discard unstaged edits to a file (lost!)
+git restore --staged file.py       Unstage, keep the edits
+git commit --amend -m "New msg"    Fix the last commit (only if NOT pushed yet)
+git revert abc1234                 New commit that undoes an old one
+                                   (safe for pushed commits)
+git reset --soft HEAD~1            Undo last commit, keep changes staged
+git reset HEAD~1                   Undo last commit, keep changes unstaged
+git reset --hard HEAD~1            Undo last commit AND delete its changes (!)
+git stash                          Shelve uncommitted changes temporarily
+git stash pop                      Bring them back
+git reflog                         History of where HEAD has been: use it to
+                                   recover "lost" commits after a bad reset
+
+
+.GITIGNORE  (files git should never track)
+------------------------------------------
+Create a file named .gitignore in the repo root, one pattern per line:
+    .env                  secrets / API keys  (NEVER commit these)
+    __pycache__/
+    .venv/
+    .ipynb_checkpoints/
+    *.log
+git rm --cached file.txt           Stop tracking a file already committed
+                                   (keeps it on disk; then add it to .gitignore)
+git check-ignore -v file.txt       Why is this file ignored?
+
+
+PULL REQUESTS  (propose changes for review)
+-------------------------------------------
+git switch -c fix-typo             1. Make a branch
+  ...edit, add, commit...          2. Commit your work
+git push -u origin fix-typo        3. Push it
+gh pr create --fill                4. Open a PR (title/body from commits)
+gh pr list                         List open PRs
+gh pr view 12 --web                Open PR #12 in the browser
+gh pr checkout 12                  Check out someone's PR locally
+gh pr merge 12 --squash --delete-branch   Merge and clean up
+
+
+GITHUB WITH gh
+--------------
+gh repo view --web                 Open the current repo in the browser
+gh repo list                       Your repos
+gh repo fork user/repo --clone     Fork someone's repo and clone your copy
+gh repo edit --visibility public --accept-visibility-change-consequences
+                                   Make a repo public (or private)
+gh repo delete user/repo           Delete a repo on GitHub (permanent!)
+gh issue list                      List issues
+gh issue create                    Open a new issue
+gh release create v1.0 --notes "First release"   Publish a release
+gh run list                        Recent GitHub Actions runs
+
+
+TAGS  (mark versions)
+---------------------
+git tag v1.0                       Tag the current commit
+git push origin v1.0               Push one tag
+git push --tags                    Push all tags
+
+
+TIPS
+----
+- Commit small and often, with messages that say WHY, not just what.
+- Run git status before git add . so you don't commit secrets or junk.
+- Committed an API key by accident? Removing it in a new commit isn't enough: it's
+  still in history. Revoke/rotate the key immediately.
+- Merge conflict: open the file, pick between <<<<<<< / ======= / >>>>>>>
+  sections, delete the markers, then git add the file and git commit.
+- VS Code's Source Control panel (Ctrl+Shift+G) does most of this with clicks.
